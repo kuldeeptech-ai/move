@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title id="pageTitle">CineStream</title>
+
+<meta id="metaDesc" name="description" content="" />
+<meta id="ogTitle" property="og:title" content="" />
+<meta id="ogDesc" property="og:description" content="" />
+<meta id="ogImage" property="og:image" content="" />
+
+<link rel="stylesheet" href="/style.css" />
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/index.html" class="logo">
+        CINE<span>STREAM</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="/index.html">Home</a>
+    </div>
+</nav>
+
+<header class="movie-hero" id="movieHero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="movie-hero-inner">
+
+        <img id="mPoster" alt="" />
+
+        <div class="movie-info">
+
+            <h1 id="mTitle"></h1>
+
+            <div class="hero-meta" id="mMeta"></div>
+
+            <p id="mDesc"></p>
+
+            <p class="cast">
+                <b>Cast:</b>
+                <span id="mCast"></span>
+            </p>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <section class="section">
+
+        <h2>▶ Watch</h2>
+
+        <div class="player-wrap" id="playerWrap"></div>
+
+    </section>
+
+    <section class="section">
+
+        <h2>Related</h2>
+
+        <div class="grid" id="relatedGrid"></div>
+
+    </section>
+
+</main>
+
+<script src="/player.js"></script>
+<script src="/app.js"></script>
+
+<script>
+(function () {
+
+    const params = new URLSearchParams(location.search);
+
+    const slug = params.get('id');
+
+    const movies = JSON.parse(localStorage.getItem('cs_movies') || '[]');
+
+    const m = movies.find(x => x.slug === slug);
+
+    if (!m) {
+
+        document.querySelector('main').innerHTML =
+            '<h2 style="padding:4rem;text-align:center">Movie not found</h2>';
+
+        return;
+    }
+
+    document.getElementById('pageTitle').textContent =
+        m.title + ' - CineStream';
+
+    document.getElementById('metaDesc')
+        .setAttribute('content', m.desc || '');
+
+    document.getElementById('ogTitle')
+        .setAttribute('content', m.title);
+
+    document.getElementById('ogDesc')
+        .setAttribute('content', m.desc || '');
+
+    document.getElementById('ogImage')
+        .setAttribute('content', m.backdrop || m.poster);
+
+    document.getElementById('movieHero').style.backgroundImage =
+        `url(${m.backdrop || m.poster})`;
+
+    document.getElementById('mPoster').src = m.poster;
+
+    document.getElementById('mTitle').textContent = m.title;
+
+    document.getElementById('mMeta').innerHTML =
+        `<span>⭐ ${m.rating || 'N/A'}</span>
+         <span>${m.year || ''}</span>
+         <span>${m.genre || ''}</span>`;
+
+    document.getElementById('mDesc').textContent =
+        m.desc || '';
+
+    document.getElementById('mCast').textContent =
+        m.cast || '—';
+
+    window.CSPlayer.mount(
+        document.getElementById('playerWrap'),
+        m.video
+    );
+
+    const related = movies.filter(x =>
+        x.slug !== m.slug &&
+        (x.genre || '').split(',')[0].trim() ===
+        (m.genre || '').split(',')[0].trim()
+    ).slice(0, 8);
+
+    const pool = related.length
+        ? related
+        : movies.filter(x => x.slug !== m.slug).slice(0, 8);
+
+    document.getElementById('relatedGrid').innerHTML =
+        pool.map(window.CSCard).join('');
+
+})();
+</script>
+
+</body>
+</html>

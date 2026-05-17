@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Admin Dashboard — CineStream</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<nav class="navbar">
+  <a href="/index.html" class="logo">CINE<span>STREAM</span></a>
+  <div class="nav-links">
+    <span class="badge">Admin</span>
+    <button id="logoutBtn" class="btn btn-ghost small">Logout</button>
+  </div>
+</nav>
+<main class="container admin">
+  <section class="section">
+    <h2>Search TMDB</h2>
+    <div class="tmdb-search">
+      <input id="tmdbInput" placeholder="Search TMDB for a movie..." />
+      <button id="tmdbBtn" class="btn btn-primary">Search</button>
+    </div>
+    <div class="grid small" id="tmdbResults"></div>
+  </section>
+  <section class="section">
+    <h2>Add Movie</h2>
+    <form id="movieForm" class="movie-form glass">
+      <div class="row">
+        <div><label>Title</label><input id="m_title" required /></div>
+        <div><label>Year</label><input id="m_year" /></div>
+      </div>
+      <div class="row">
+        <div><label>Poster URL</label><input id="m_poster" required /></div>
+        <div><label>Backdrop URL</label><input id="m_backdrop" /></div>
+      </div>
+      <div class="row">
+        <div><label>Genre</label><input id="m_genre" placeholder="Action, Drama" /></div>
+        <div><label>Rating</label><input id="m_rating" /></div>
+      </div>
+      <label>Video URL (.mp4, .m3u8, or embed link)</label>
+      <input id="m_video" required />
+      <label>Cast</label>
+      <input id="m_cast" placeholder="Actor 1, Actor 2" />
+      <label>Description</label>
+      <textarea id="m_desc" rows="3"></textarea>
+      <label class="check"><input id="m_trending" type="checkbox" /> Mark as Trending</label>
+      <button class="btn btn-primary" type="submit">Save Movie</button>
+    </form>
+  </section>
+  <section class="section">
+    <h2>Manage Movies</h2>
+    <div class="grid" id="adminGrid"></div>
+  </section>
+</main>
+<script src="/admin.js"></script>
+</body>
+</html>
